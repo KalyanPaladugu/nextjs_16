@@ -36,3 +36,8 @@ This project utilizes the **Next.js App Router**. Routing is defined by the dire
   },
 };
 ```
+- Fetch data on server side will improve seo, performance of application
+- In traditional React apps (Client-side), the server sends a nearly empty HTML file with a big JavaScript bundle. - The browser has to download, parse, and run that JS before it can fetch data and show content.
+- The Problem: Search engine crawlers (like Google or Bing) might not wait for your JavaScript to finish fetching data. They might see an empty page, which hurts your ranking.
+- The Next.js Server Solution: When you fetch on the server, Next.js generates the full HTML including your data (like your posts from JSONPlaceholder) before sending it to the browser.
+- The Result: When a crawler visits, it immediately sees the full content. This makes your site much easier to index and rank.
