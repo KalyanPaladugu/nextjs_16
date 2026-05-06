@@ -1,10 +1,8 @@
-import Image from "next/image";
-
 export default function Home() {
-  return (
-    <div>
-      <h1>Home page</h1>
-      <Image src='/logo.jpg' alt="Logo" width={300} height={300}  />
-    </div>
-  );
+    return (
+        <div>
+            <h1>Welcome to the Home Page</h1>
+            <p>This is the main landing page of the application.</p>
+        </div>
+    )
 }
