@@ -36,3 +36,92 @@ This project utilizes the **Next.js App Router**. Routing is defined by the dire
   },
 };
 ```
+##### Client VS Server Components
+
+- In nextjs default component is server components. IF you want to write client side operation at the top of component need to mention "use client"
+- Static UI can be create using server components and customer interaction(forms,models, hooks usage) is needed then prefer client component
+
+- Pattern mixing    
+    - import client compone tin server component
+- We can import client component in server component 
+- `Counter.tsx`
+```
+"use client"; // This is the boundary
+
+import { useState } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      Count is: {count}
+    </button>
+  );
+}
+```
+- server component `page.ts`
+```
+import Counter from "./Counter"; // Regular import works here
+
+export default function Page() {
+  return (
+    <div>
+      <h1>Welcome to my Server Page</h1>
+      <p>This text is rendered on the server.</p>
+      
+      {/* The Client Component is "hydrated" in the browser */}
+      <Counter />
+    </div>
+  );
+}
+```
+- We can't import server component in client component
+- Because a Client Component is rendered in the browser, it cannot "run" a Server Component, which requires a server environment to fetch data or access file systems. However, there is a very important pattern that allows you to nest them using Props.
+
+```
+"use client";
+
+import MyServerComponent from "./MyServerComponent"; // ❌ DO NOT DO THIS
+
+export default function MyClientComponent() {
+  return (
+    <div>
+      <MyServerComponent /> 
+    </div>
+  );
+}
+```
+- The Recommended Pattern: "Composition"
+To put a Server Component inside a Client Component, you must pass the Server Component as children (or any other prop) from a parent Server Component.
+
+Step 1: Create your Client Component with a hole (children)
+
+```
+"use client";
+
+export default function ClientWrapper({ children }: { children: React.ReactNode }) {
+  const [count, setCount] = React.useState(0);
+  return (
+    <div>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
+      {children} {/* The Server Component will live here */}
+    </div>
+  );
+}
+```
+- Nest them in a Server Page/Layout
+    - Since page.tsx is a Server Component by default, it can "glue" them together.
+```
+import ClientWrapper from "./ClientWrapper";
+import ServerComponent from "./ServerComponent";
+
+export default function Page() {
+  return (
+    <ClientWrapper>
+      <ServerComponent /> {/* ✅ This works! */}
+    </ClientWrapper>
+  );
+}
+```
+
+
