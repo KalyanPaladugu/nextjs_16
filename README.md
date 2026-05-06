@@ -22,4 +22,17 @@ This project utilizes the **Next.js App Router**. Routing is defined by the dire
  - for conditional rendering we can prefer `router.push('/')` from  `useRouter()` and it should import from `next/navigation`;
 
  #### Dynamic Routes
- 
+
+
+ #### Image Optimization and SEO
+
+ - If you want to use extern website images need to configure `net.config.ts` file 
+ - Need to add domain list in images object
+ ```
+ const nextConfig: NextConfig = {
+  /* config options here */
+  images: {
+    domains: ["ww.com"],
+  },
+};
+```
