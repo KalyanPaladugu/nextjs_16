@@ -36,3 +36,5 @@ This project utilizes the **Next.js App Router**. Routing is defined by the dire
   },
 };
 ```
+- Static rendering (build time)
+- Dynamic rendering  (request time)
