@@ -36,3 +36,9 @@ This project utilizes the **Next.js App Router**. Routing is defined by the dire
   },
 };
 ```
+#### SEO with metadata api
+
+- Page-Level Metadata
+- Layout-level Metadata
+- Dynamic Metadata
+
