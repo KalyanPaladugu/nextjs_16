@@ -43,7 +43,7 @@ async function updateProduct() {
         alert("Please enter a Product ID");
         return;
     }
-   
+
     const response = await fetch(`http://localhost:3000/api/posts/${id}`, {
         method: "PUT",
         headers: {
@@ -59,6 +59,25 @@ async function updateProduct() {
        
     } else {
         alert("Failed to update product");
+    }
+}
+
+async function deleteProduct() {
+    if (!id) {
+        alert("Please enter a Product ID");
+        return;
+    }
+
+    const response = await fetch(`http://localhost:3000/api/posts/${id}`, {
+        method: "DELETE"
+    });
+    if (response.ok) {
+        getPosts();
+        setId("");
+        setName("");
+        setCategory("");
+    } else {
+        alert("Failed to delete product");
     }
 }
  return(
@@ -87,11 +106,10 @@ async function updateProduct() {
                 />
                 <br />
                <button type="submit">Add Post</button>
-               
-                
+                <button type="button" onClick={updateProduct}>update product</button>
+                <button type="button" onClick={deleteProduct}>delete product</button>
             </form>
-            <button type="button" onClick={updateProduct}>update product</button>
-           <p>{JSON.stringify(posts,null,2 )}</p>
+            <p>{JSON.stringify(posts,null,2 )}</p>
         </div>
     )
 }

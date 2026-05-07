@@ -49,3 +49,15 @@ export async function PUT(request: Request, { params }: { params:Promise< { id: 
     }
     return NextResponse.json({ message: "Product updated successfully", data: products[postIndex] }, { status: 200  });
 }
+
+
+// DELETE API based on ID
+export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
+    const postIndex = products.findIndex(p => p.id === parseInt(id));
+    if (postIndex === -1) {
+        return NextResponse.json({ message: "Product not found" }, { status: 404 });
+    }
+    products.splice(postIndex, 1);
+    return NextResponse.json({ message: "Product deleted successfully" }, { status: 200 });
+}
