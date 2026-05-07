@@ -36,3 +36,4 @@ This project utilizes the **Next.js App Router**. Routing is defined by the dire
   },
 };
 ```
+- GET API is tested in browser by using `NextReponse` and checked in thunder client extension and disply in the browser by fetch api

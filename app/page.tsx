@@ -1,10 +1,17 @@
-import Image from "next/image";
 
-export default function Home() {
+
+export default async function Home() {
+
+  const res= await fetch("http://localhost:3000/api/posts");
+  const data= await res.json();
+  console.log(data);
   return (
     <div>
-      <h1>Home page</h1>
-      <Image src='/logo.jpg' alt="Logo" width={300} height={300}  />
+      <ul>
+        {data.map((item: any) => (
+          <li key={item.id}>{item.name} - {item.category}</li>
+        ))}
+      </ul>
     </div>
   );
 }
