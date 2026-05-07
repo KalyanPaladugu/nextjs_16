@@ -1,12 +1,6 @@
 import { NextResponse } from "next/server";
+import { products } from "@/lib/products"; // Notice the '/' after the '@'
 
- let products= [
-    { id: 1, name: "React Course", category: "react" },
-    { id: 2, name: "Angular Course", category: "angular" },
-    { id: 3, name: "Vue Course", category: "vue" },
-    { id: 4, name: "Node.js Course", category: "node" }
-    
-]
 
 //Get API Route
 export async function GET(request: Request) {

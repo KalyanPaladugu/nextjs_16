@@ -1,5 +1,4 @@
 "use client";
-import { get } from "http";
 import { useState,useEffect } from "react";
 
 type Post = {
@@ -11,13 +10,14 @@ export default  function HomePage() {
  const [posts, setPosts] = useState<Post[]>([]);
  const [name, setName] = useState("");
  const [category, setCategory] = useState("");
+ const [id, setId] = useState("");
     
  async function getPosts() {
     const response = await fetch("http://localhost:3000/api/posts");
     const data = await response.json();
     setPosts(data);
 
-    console.log(data);
+    console.log("Fetch info",data);
  }
 useEffect(() => {
     getPosts();
@@ -38,11 +38,40 @@ useEffect(() => {
     setCategory("");
     getPosts();
  }
+async function updateProduct() {
+    if (!id) {
+        alert("Please enter a Product ID");
+        return;
+    }
+   
+    const response = await fetch(`http://localhost:3000/api/posts/${id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, category })
+    });
+    if (response.ok) {
+       getPosts();
+        setId("");
+        setName("");
+        setCategory("");
+       
+    } else {
+        alert("Failed to update product");
+    }
+}
  return(
     <div>
         <h1>Posts form GET API</h1>
         <button onClick={getPosts}>Get Posts</button>
         <form onSubmit={addData}>
+                 <input type="text"
+                 value={id}
+                 placeholder="Product ID" 
+                 onChange={(e) => setId(e.target.value)}
+                 />
+                 <br />
                 <input
                     type="text"
                     placeholder="Name"
@@ -58,14 +87,11 @@ useEffect(() => {
                 />
                 <br />
                <button type="submit">Add Post</button>
+               
                 
             </form>
-           
-            <ul>
-                {posts.map(post => (
-                    <li key={post.id}>{post.category}</li>
-                ))}
-            </ul>
+            <button type="button" onClick={updateProduct}>update product</button>
+           <p>{JSON.stringify(posts,null,2 )}</p>
         </div>
     )
 }
