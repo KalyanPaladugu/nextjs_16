@@ -37,4 +37,4 @@ This project utilizes the **Next.js App Router**. Routing is defined by the dire
 };
 ```
 -  Need to instll mongodb `npm i mongodb`
-- [!MongoDB Get API](./public/mongogetapi.png)
+- ![MongoDB Get API](./public/mongogetapi.png)
