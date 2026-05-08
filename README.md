@@ -40,3 +40,4 @@ This project utilizes the **Next.js App Router**. Routing is defined by the dire
 - ![MongoDB Get API](./public/mongogetapi.png)
 - ![MongoDB with NextJS Post API](./public/postapi.png)
 - ![MongoDB with Put and patch api](./public/put-patchapi.png)
+- 1[MongoDB with delete api](./public/delete-api.png)
