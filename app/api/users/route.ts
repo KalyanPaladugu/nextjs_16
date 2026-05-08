@@ -20,3 +20,22 @@ export async function POST(req:any){
         })
     }
 }
+
+
+export async function GET() {
+  try {
+    await connectDB();
+
+    const users = await User.find();
+
+    return NextResponse.json({
+        message:"Users Fetch Successfully",
+        data:users
+    })
+  } catch (err:any) {
+    return NextResponse.json({
+      message: "Error creating User",
+      error: err.message,
+    });
+  }
+}
