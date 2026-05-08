@@ -39,3 +39,4 @@ This project utilizes the **Next.js App Router**. Routing is defined by the dire
 - ![mongoose post api](./public/mongoose-postapi.png)
 - ![mongoose get api](./public/getpai-fe-be.png)
 - ![mongoose update api](./public/mongoose-updateapi.png)
+- ![mongoose delete api](./public/deleteapi-fe-be.png)
