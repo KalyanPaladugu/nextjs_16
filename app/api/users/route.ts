@@ -11,3 +11,14 @@ export async function GET(){
 
         return NextResponse.json(users);
 }
+
+export async function POST(request: Request){
+    const db = await connectDB();
+
+    const body = await request.json();  
+    const result = await db
+        .collection("users")
+        .insertOne(body);   
+
+    return NextResponse.json({ message: "User created successfully", data: result }, { status: 201 });
+}
