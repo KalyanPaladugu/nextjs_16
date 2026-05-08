@@ -36,3 +36,4 @@ This project utilizes the **Next.js App Router**. Routing is defined by the dire
   },
 };
 ```
+- ![mongoos post api](./public/mongoose-postapi.png)
